@@ -32,6 +32,7 @@ import {
 } from "./binding";
 import { elementCenterPoint } from "./bounds";
 import { intersectElementWithLineSegment, isPointInElement } from "./collision";
+import { distanceToElement } from "./distance";
 import { isElbowArrow, isTextElement } from "./typeChecks";
 import { getAllMidpoints } from "./utils";
 
@@ -182,6 +183,12 @@ export const extendElbowTailToShape = (
     return point;
   }
 
+  const gap = getTailGap(bindableElement);
+  // from there, the next crossing would be on the far side of the shape
+  if (distanceToElement(bindableElement, elementsMap, point) < gap + 0.1) {
+    return point;
+  }
+
   return (
     intersectElementWithLineSegment(
       bindableElement,
@@ -191,7 +198,7 @@ export const extendElbowTailToShape = (
         vector(-heading[0], -heading[1]),
         Math.max(bindableElement.width, bindableElement.height),
       ),
-      getTailGap(bindableElement),
+      gap,
     ).sort(
       (a, b) => pointDistanceSq(a, point) - pointDistanceSq(b, point),
     )[0] ?? point

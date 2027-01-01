@@ -208,6 +208,24 @@ describe("ExcalidrawZ: ends of arrows without an arrowhead", () => {
     expectSamePoint(head, pointFrom<GlobalPoint>(100, 100 + gap));
   });
 
+  it("don't jump through a shape they already touch", () => {
+    const target = pointFrom<GlobalPoint>(500, 400);
+    for (const props of Object.values(SHAPES).filter((p) => !("angle" in p))) {
+      const shape = createShape(props);
+      // the gap shrinks along with the shape it's stored relative to
+      for (const gap of [0.2, 0.9, 1, 1.0001, 1.5]) {
+        const [tail] = bindArrows(
+          shape,
+          [0.5001, 1 + gap / shape.height],
+          [target],
+          { elbowed: true },
+        );
+        expect(tail[0]).toBeCloseTo(100, 1);
+        expect(Math.abs(tail[1] - 100)).toBeLessThan(6);
+      }
+    }
+  });
+
   it("leave room for arrowheads", () => {
     const shape = createShape();
     const gap = getBindingGap(shape);
