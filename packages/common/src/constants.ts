@@ -151,6 +151,11 @@ export const FONT_FAMILY = {
   "Comic Shanns": 8,
   "Liberation Sans": 9,
   Assistant: 10,
+  // ExcalidrawZ: built-in, and the app's default (see excalidraw-app/excalidrawZ/
+  // defaultFont.ts). Stored by name like the custom fonts, so it can't clash with
+  // a number upstream adds later, and apps without the built-in copy can use an
+  // installed one.
+  "LXGW WenKai": "LXGW WenKai",
 };
 
 // Segoe UI Emoji fails to properly fallback for some glyphs: ∞, ∫, ≠
@@ -268,7 +273,13 @@ export const STICKY_NOTE_SHADOW_OFFSET = 3;
 export const STICKY_NOTE_SHADOW_OPACITY = 0.16;
 export const STICKY_NOTE_EDGE_SHADOW_WIDTH = 0.5;
 export const STICKY_NOTE_EDGE_SHADOW_OPACITY = 0.08;
-export const DEFAULT_FONT_FAMILY: FontFamilyValues = FONT_FAMILY.Excalifont;
+// ExcalidrawZ: a `let`, so that the app can set its own default on startup
+// (importers see the new value) while the packages and their tests keep
+// upstream's. Don't copy it into a module-level constant.
+export let DEFAULT_FONT_FAMILY: FontFamilyValues = FONT_FAMILY.Excalifont;
+export const setDefaultFontFamily = (fontFamily: FontFamilyValues) => {
+  DEFAULT_FONT_FAMILY = fontFamily;
+};
 /** number of slots in the font-picker top-picks strip — pick customization
  * (replace / reorder) preserves it. Must equal `DEFAULT_FONTS.length` in
  * `packages/excalidraw/components/FontPicker/FontPicker.tsx` (enforced by

@@ -44,6 +44,7 @@ import {
   FreedrawIcon,
 } from "../icons";
 
+import { FontFamilyWenKaiIcon } from "./excalidrawZWenKaiIcon";
 import { useFontPickerDnD } from "./fontTopPicksDnD";
 import { fontPickerKeyHandler } from "./keyboardNavHandlers";
 
@@ -85,6 +86,9 @@ export const getFontFamilyIcon = (
       return FontFamilyNormalIcon;
     case FONT_FAMILY["Lilita One"]:
       return FontFamilyHeadingIcon;
+    // ExcalidrawZ
+    case FONT_FAMILY["LXGW WenKai"]:
+      return FontFamilyWenKaiIcon;
     case FONT_FAMILY["Comic Shanns"]:
     case FONT_FAMILY.Cascadia:
       return FontFamilyCodeIcon;
@@ -177,13 +181,14 @@ export const FontPickerList = React.memo(
             (!sceneFamilies.has(font.value) &&
               (showDeprecatedFonts || !font.deprecated)), // skip deprecated fonts
         ),
-        ...(
-          (app.ownerWindow as any).excalidrawZHelper?.availableFonts ?? []
-        ).map((font: string) => ({
-          value: font,
-          icon: FontFamilyNormalIcon,
-          text: font,
-        })),
+        ...((app.ownerWindow as any).excalidrawZHelper?.availableFonts ?? [])
+          // ExcalidrawZ: added in Settings, but built in by now
+          .filter((font: string) => !Fonts.registered.has(font))
+          .map((font: string) => ({
+            value: font,
+            icon: FontFamilyNormalIcon,
+            text: font,
+          })),
       ],
       [allFonts, sceneFamilies, showDeprecatedFonts, app.ownerWindow],
     );

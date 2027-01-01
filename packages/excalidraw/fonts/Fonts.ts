@@ -40,6 +40,7 @@ import { ExcalidrawFontFace } from "./ExcalidrawFontFace";
 import { ExcalifontFontFaces } from "./Excalifont";
 import { HelveticaFontFaces } from "./Helvetica";
 import { LiberationFontFaces } from "./Liberation";
+import { LXGWWenKaiFontFaces } from "./LXGWWenKai";
 import { LilitaFontFaces } from "./Lilita";
 import { NunitoFontFaces } from "./Nunito";
 import { XiaolaiFontFaces } from "./Xiaolai";
@@ -387,7 +388,7 @@ export class Fonts {
       | Fonts
       | {
           registered: Map<
-            number,
+            FontFamilyValues, // ExcalidrawZ: some are names
             { metadata: FontMetadata; fontFaces: ExcalidrawFontFace[] }
           >;
         },
@@ -450,6 +451,8 @@ export class Fonts {
     init("Liberation Sans", ...LiberationFontFaces);
     init("Lilita One", ...LilitaFontFaces);
     init("Nunito", ...NunitoFontFaces);
+    // ExcalidrawZ
+    init("LXGW WenKai", ...LXGWWenKaiFontFaces);
     init(
       "Excalifont, YRDZST, BinggraeSamanco, SetoFont",
       ...ExcalifontFontFaces,

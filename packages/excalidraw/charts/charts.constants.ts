@@ -41,7 +41,10 @@ export const RADAR_LEGEND_TEXT_GAP = BAR_GAP;
 // shows stable values when selecting chart groups.
 export const commonProps = {
   fillStyle: "hachure",
-  fontFamily: DEFAULT_FONT_FAMILY,
+  // ExcalidrawZ: a getter, as the app sets its own default on startup
+  get fontFamily() {
+    return DEFAULT_FONT_FAMILY;
+  },
   fontSize: DEFAULT_FONT_SIZE,
   opacity: 100,
   roughness: 1,

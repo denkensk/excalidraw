@@ -9,7 +9,6 @@ import {
   colorToHex,
   COLOR_TOP_PICKS_SLOTS,
   type CombineBrandsIfNeeded,
-  DEFAULT_FONT_FAMILY,
   DEFAULT_FONT_SIZE,
   DEFAULT_STROKE_STREAMLINE,
   DEFAULT_TEXT_ALIGN,
@@ -292,7 +291,8 @@ const getFontFamilyByName = (fontFamilyName: string): FontFamilyValues => {
       fontFamilyName as keyof typeof FONT_FAMILY
     ] as FontFamilyValues;
   }
-  return DEFAULT_FONT_FAMILY;
+  // ExcalidrawZ: files this old were hand-drawn, don't restyle them
+  return FONT_FAMILY.Excalifont;
 };
 
 /**
@@ -1255,7 +1255,11 @@ const restoreFontTopPicks = (
   const fontFamilies = new Set<FontFamilyValues>();
   for (const fontFamily of value) {
     const metadata =
-      typeof fontFamily === "number" ? FONT_METADATA[fontFamily] : undefined;
+      typeof fontFamily === "number" ||
+      // ExcalidrawZ: stored by name
+      fontFamily === FONT_FAMILY["LXGW WenKai"]
+        ? FONT_METADATA[fontFamily]
+        : undefined;
     // only families the font picker lists (no internal or fallback fonts)
     if (!metadata || metadata.private || metadata.fallback) {
       continue;

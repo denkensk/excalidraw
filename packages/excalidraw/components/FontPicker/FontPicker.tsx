@@ -3,6 +3,7 @@ import clsx from "clsx";
 import React, { useCallback } from "react";
 
 import {
+  DEFAULT_FONT_FAMILY,
   FONT_FAMILY,
   FONT_TOP_PICKS_SLOTS,
   getFontFamilyString,
@@ -60,17 +61,21 @@ export const DEFAULT_FONTS = [
   },
 ];
 
-const DEFAULT_FONT_TOP_PICKS: FontFamilyValues[] = DEFAULT_FONTS.map(
-  (font) => font.value,
-);
+// ExcalidrawZ: the first pick is the default font, which the app sets on startup
+const getDefaultFontTopPicks = (): FontFamilyValues[] => [
+  DEFAULT_FONT_FAMILY,
+  ...DEFAULT_FONTS.slice(1).map((font) => font.value),
+];
 
-const defaultFontFamilies = new Set<FontFamilyValues>(DEFAULT_FONT_TOP_PICKS);
+const defaultFontFamilies = new Set<FontFamilyValues>(
+  DEFAULT_FONTS.map((font) => font.value),
+);
 
 const getFontTopPicks = (
   topPicks: readonly FontFamilyValues[],
 ): readonly FontFamilyValues[] => {
   const picks = [...new Set(topPicks)].slice(0, FONT_TOP_PICKS_SLOTS);
-  for (const fontFamily of DEFAULT_FONT_TOP_PICKS) {
+  for (const fontFamily of getDefaultFontTopPicks()) {
     if (picks.length >= FONT_TOP_PICKS_SLOTS) {
       break;
     }
@@ -238,7 +243,7 @@ export const FontPicker = React.memo(
     const isCustomized = !!topPicks?.length;
     const picks = topPicks?.length
       ? getFontTopPicks(topPicks)
-      : DEFAULT_FONT_TOP_PICKS;
+      : getDefaultFontTopPicks();
 
     const resetTopPicks = () => onTopPicksChange(null);
 
