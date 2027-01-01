@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 
 // ExcalidrawZ: before anything that reads the default font
 import "./excalidrawZ/defaultFont";
+import "./excalidrawZ/arrowTails";
 import "./excalidrawZ/index.js";
 import ExcalidrawApp from "./App";
 

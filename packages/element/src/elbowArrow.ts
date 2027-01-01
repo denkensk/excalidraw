@@ -34,6 +34,7 @@ import {
   BASE_BINDING_GAP,
 } from "./binding";
 import { distanceToElement } from "./distance";
+import { extendElbowTailToShape } from "./excalidrawZArrowTails";
 import {
   compareHeading,
   flipHeading,
@@ -324,6 +325,11 @@ const handleSegmentRelease = (
       endBinding,
       startArrowhead: null,
       endArrowhead: null,
+      // ExcalidrawZ: the actual ones, to tell which ends touch the shape
+      arrowheads: {
+        startArrowhead: arrow.startArrowhead,
+        endArrowhead: arrow.endArrowhead,
+      },
       points: arrow.points,
     },
     elementsMap,
@@ -1197,6 +1203,11 @@ const getElbowArrowData = (
     endBinding: FixedPointBinding | null;
     startArrowhead: Arrowhead | null;
     endArrowhead: Arrowhead | null;
+    // ExcalidrawZ: if they differ from the ones to route with
+    arrowheads?: Pick<
+      ExcalidrawElbowArrowElement,
+      "startArrowhead" | "endArrowhead"
+    >;
     points: readonly LocalPoint[];
   },
   elementsMap: NonDeletedSceneElementsMap,
@@ -1408,13 +1419,30 @@ const getElbowArrowData = (
     endGlobalPoint,
   );
 
+  // ExcalidrawZ: ends without an arrowhead touch the shape
+  const arrowWithHeads = { ...arrow, ...arrow.arrowheads };
+
   return {
     dynamicAABBs,
     startDonglePosition,
-    startGlobalPoint,
+    startGlobalPoint: extendElbowTailToShape(
+      arrowWithHeads,
+      "start",
+      startGlobalPoint,
+      startHeading,
+      hoveredStartElement,
+      elementsMap,
+    ),
     startHeading,
     endDonglePosition,
-    endGlobalPoint,
+    endGlobalPoint: extendElbowTailToShape(
+      arrowWithHeads,
+      "end",
+      endGlobalPoint,
+      endHeading,
+      hoveredEndElement,
+      elementsMap,
+    ),
     endHeading,
     commonBounds,
     hoveredStartElement,

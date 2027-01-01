@@ -59,6 +59,7 @@ import {
 
 import { aabbForElement, elementCenterPoint } from "./bounds";
 import { updateElbowArrowPoints } from "./elbowArrow";
+import { getArrowEndGap, getTailIntersector } from "./excalidrawZArrowTails";
 import {
   deconstructDiamondElement,
   deconstructRectanguloidElement,
@@ -2037,13 +2038,22 @@ export const updateBoundPoint = (
     ).sort(
       (a, b) => pointDistanceSq(a, focusPoint) - pointDistanceSq(b, focusPoint),
     )[0];
+  // ExcalidrawZ: ends without an arrowhead touch the shape
+  const end = startOrEnd === "startBinding" ? "start" : "end";
   const outlinePoint =
     intersector &&
     intersectElementWithLineSegment(
       bindableElement,
       elementsMap,
-      intersector,
-      getBindingGap(bindableElement),
+      getTailIntersector(
+        arrow,
+        end,
+        binding,
+        bindableElement,
+        elementsMap,
+        otherFocusPointOrArrowPoint,
+      ) ?? intersector,
+      getArrowEndGap(arrow, end, bindableElement),
     ).sort(
       (a, b) =>
         pointDistanceSq(a, otherFocusPointOrArrowPoint) -
