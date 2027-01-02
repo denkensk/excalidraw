@@ -344,6 +344,7 @@ import {
 } from "../components/hyperlink/Hyperlink";
 
 import { Fonts } from "../fonts";
+import { onFontsSettled } from "../fonts/excalidrawZFontRedraw";
 import { editorJotaiStore, type WritableAtom } from "../editor-jotai";
 import { ImageSceneDataError } from "../errors";
 import {
@@ -4274,6 +4275,8 @@ class App extends React.Component<AppProps, AppState> {
         },
         { passive: false },
       ),
+      // ExcalidrawZ: the same, where "loadingdone" never fires
+      onFontsSettled(this.ownerDocument.fonts, this.fonts.onLoaded),
       addEventListener(
         this.ownerWindow,
         EVENT.FOCUS,
